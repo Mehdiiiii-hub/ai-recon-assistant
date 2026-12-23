@@ -7,7 +7,7 @@ findings with CVEs and MITRE ATT&CK mappings, and writes a penetration test
 report. A local model (Ollama) writes the executive summary — and every
 identifier it cites is checked against the findings before it reaches the report.
 
-Red-team companion to [CyberSOC AI](https://github.com/YOUR_USERNAME/cybersoc-ai)
+Red-team companion to [CyberSOC AI](https://github.com/Mehdiiiii-hub/cybersoc-ai)
 (blue team). Together they form a [purple team lab](docs/PURPLE_TEAM.md).
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
@@ -98,7 +98,7 @@ Requirements: Python 3.11+, [Ollama](https://ollama.com),
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/ai-recon-assistant.git
+git clone https://github.com/Mehdiiiii-hub/ai-recon-assistant.git
 cd ai-recon-assistant
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -110,7 +110,7 @@ ollama pull llama3
 **Linux / macOS**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-recon-assistant.git
+git clone https://github.com/Mehdiiiii-hub/ai-recon-assistant.git
 cd ai-recon-assistant
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt

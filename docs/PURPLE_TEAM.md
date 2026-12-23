@@ -1,7 +1,7 @@
 # Purple team scenario
 
 Red side: **AI Recon Assistant** (this project).
-Blue side: **[CyberSOC AI](https://github.com/YOUR_USERNAME/cybersoc-ai)**, a local SOC
+Blue side: **[CyberSOC AI](https://github.com/Mehdiiiii-hub/cybersoc-ai)**, a local SOC
 assistant that analyzes auth logs and Suricata alerts.
 
 The goal is to measure **detection coverage**: for each offensive action run
