@@ -67,28 +67,49 @@ flowchart LR
     R --> UI["Streamlit<br/>dashboard"]
 ```
 
-## Example output
+## Demo
 
-Against the included sample scan of a lab (Metasploitable 2 + Windows 10):
+Dashboard on the included sample scan (Metasploitable 2 + Windows 10 lab):
+2 live hosts, 23 findings, scope shown in the sidebar.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+Findings sorted by severity, each with CVE, ATT&CK techniques, evidence,
+confidence level and remediation:
+
+![Findings](docs/screenshots/findings.png)
+
+Generated pentest report:
+
+![Report summary](docs/screenshots/report-summary.png)
+
+![Report details](docs/screenshots/report-details.png)
+
+### The verifier catching a real model mistake
+
+Running `python -m recon analyze data/samples/lab_scan.xml` with `llama3`
+produced a summary with no invented CVE, technique or IP — but its
+"Remediation priorities" ranked F-013 (outdated OpenSSH, **Medium**) in the
+top 5 while leaving out eight **High** findings. The verifier flagged it:
 
 ```
 [+] 2 live hosts, 23 findings (Critical 3, High 9, Medium 11)
+[*] Asking the local model for a summary (this can take a minute)...
+[!] AI check: Prioritisation: the AI cited lower-severity findings but left out
+    more severe ones (F-004, F-006, F-007, F-008, F-009, F-010, F-011, F-012).
+    Review the remediation order.
 ```
 
-| ID | Severity | Finding | Location | CVE |
-|---|---|---|---|---|
-| F-001 | 🟥 Critical | vsftpd 2.3.4 backdoored release | 192.168.56.102:21 | CVE-2011-2523 |
-| F-002 | 🟥 Critical | Samba 'username map script' command injection | 192.168.56.102:445 | CVE-2007-2447 |
-| F-003 | 🟥 Critical | Unauthenticated shell listening on a port | 192.168.56.102:1524 | — |
-| … | | | | |
+The same check also flags identifiers the rules engine never produced, for
+example a CVE the model "remembered" (`CVE-2017-0144 was mentioned by the AI
+but not detected by the rules engine`).
+
+What it cannot catch is a weak recommendation that uses correct identifiers:
+in an earlier run from the dashboard, the model suggested *restricting access* to the root shell on
+port 1524 (F-003), when a live backdoor means the host must be isolated and
+rebuilt. Judgment stays with the analyst.
 
 Full example: [`reports/example_report.md`](reports/example_report.md).
-
-When the model cites something the scan does not support, the report says so:
-
-> ⚠️ **AI output verification** — the model mentioned identifiers the rules
-> engine did not produce. Treat them as unverified:
-> - CVE-2017-0144 was mentioned by the AI but not detected by the rules engine.
 
 ## Quick start
 
