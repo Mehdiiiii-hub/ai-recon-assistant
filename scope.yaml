@@ -1,0 +1,11 @@
+# Rules of engagement for AI Recon Assistant.
+# The scanner refuses any target that is not fully inside an "allowed" range.
+# Only list networks you own or have written permission to test.
+
+engagement: "Home lab - VirtualBox host-only network"
+
+allowed:
+  - 192.168.56.0/24   # VirtualBox host-only network (lab VMs)
+
+excluded:
+  - 192.168.56.1      # VirtualBox host adapter (my own PC)

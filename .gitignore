@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+venv/
+.venv/
+# Real scan results and reports contain data about your network: keep them local.
+scans/*
+!scans/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/example_report.md
